@@ -1,23 +1,48 @@
 package com.rngeolocationdqs
 
-import com.facebook.react.bridge.ReactApplicationContext
-import com.facebook.react.module.annotations.ReactModule
+import android.annotation.SuppressLint
+import android.content.Context
+import android.location.Location
+import android.location.LocationManager
+import com.facebook.react.bridge.*
 
-@ReactModule(name = RnGeolocationDqsModule.NAME)
-class RnGeolocationDqsModule(reactContext: ReactApplicationContext) :
-  NativeRnGeolocationDqsSpec(reactContext) {
+class RNGeolocationDqsModule(private val reactCtx: ReactApplicationContext) :
+  ReactContextBaseJavaModule(reactCtx) {
 
-  override fun getName(): String {
-    return NAME
-  }
+  override fun getName() = "RNGeolocationDqs"
 
-  // Example method
-  // See https://reactnative.dev/docs/native-modules-android
-  override fun multiply(a: Double, b: Double): Double {
-    return a * b
-  }
+  @SuppressLint("MissingPermission")
+  @ReactMethod
+  fun getCurrentLocation(promise: Promise) {
+    try {
+      val lm = reactCtx.getSystemService(Context.LOCATION_SERVICE) as LocationManager
+      val providers = listOf(
+        LocationManager.GPS_PROVIDER,
+        LocationManager.NETWORK_PROVIDER,
+        LocationManager.PASSIVE_PROVIDER
+      )
 
-  companion object {
-    const val NAME = "RnGeolocationDqs"
+      var best: Location? = null
+      for (p in providers) {
+        val loc = try { lm.getLastKnownLocation(p) } catch (_: SecurityException) { null }
+        if (loc != null && (best == null || loc.accuracy < best!!.accuracy)) {
+          best = loc
+        }
+      }
+
+      if (best != null) {
+        val map = Arguments.createMap().apply {
+          putDouble("latitude", best.latitude)
+          putDouble("longitude", best.longitude)
+          putDouble("accuracy", best.accuracy.toDouble())
+          putDouble("timestamp", best.time.toDouble())
+        }
+        promise.resolve(map)
+      } else {
+        promise.reject("NO_LOCATION", "No cached location found")
+      }
+    } catch (e: Exception) {
+      promise.reject("ERROR", e)
+    }
   }
 }

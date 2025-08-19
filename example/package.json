@@ -10,8 +10,8 @@
     "build:ios": "react-native build-ios --mode Debug"
   },
   "dependencies": {
-    "react": "19.0.0",
-    "react-native": "0.79.2"
+    "react": "^18.2.0",
+    "react-native": "^0.74.5"
   },
   "devDependencies": {
     "@babel/core": "^7.25.2",
