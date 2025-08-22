@@ -150,11 +150,11 @@
     ]
   },
   "codegenConfig": {
-    "name": "RnGeolocationDqsSpec",
+    "name": "RNGeolocationDqsSpec",
     "type": "modules",
     "jsSrcsDir": "src",
     "android": {
-      "javaPackageName": "com.rngeolocationdqs"
+      "javaPackageName": "com.RNGeolocationDqs"
     }
   },
   "create-react-native-library": {

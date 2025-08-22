@@ -1,4 +1,4 @@
-package com.rngeolocationdqs
+package com.RNGeolocationDqs
 
 import android.annotation.SuppressLint
 import android.content.Context
@@ -6,7 +6,7 @@ import android.location.Location
 import android.location.LocationManager
 import com.facebook.react.bridge.*
 
-class RnGeolocationDqsModule(private val reactCtx: ReactApplicationContext) :
+class RNGeolocationDqsModule(private val reactCtx: ReactApplicationContext) :
   ReactContextBaseJavaModule(reactCtx) {
 
   companion object {

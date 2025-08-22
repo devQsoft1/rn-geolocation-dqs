@@ -1,6 +1,6 @@
-// #import "RnGeolocationDqs.h"
+// #import "RNGeolocationDqs.h"
 
-// @implementation RnGeolocationDqs
+// @implementation RNGeolocationDqs
 // RCT_EXPORT_MODULE()
 
 // - (NSNumber *)multiply:(double)a b:(double)b {
@@ -12,21 +12,21 @@
 // - (std::shared_ptr<facebook::react::TurboModule>)getTurboModule:
 //     (const facebook::react::ObjCTurboModule::InitParams &)params
 // {
-//     return std::make_shared<facebook::react::NativeRnGeolocationDqsSpecJSI>(params);
+//     return std::make_shared<facebook::react::NativeRNGeolocationDqsSpecJSI>(params);
 // }
 
 // @end
 
 
-#import "RnGeolocationDqs.h"
+#import "RNGeolocationDqs.h"
 
-@interface RnGeolocationDqs ()
+@interface RNGeolocationDqs ()
 @property (nonatomic, strong) CLLocationManager *locationManager;
 @property (nonatomic, copy) RCTPromiseResolveBlock resolver;
 @property (nonatomic, copy) RCTPromiseRejectBlock rejecter;
 @end
 
-@implementation RnGeolocationDqs
+@implementation RNGeolocationDqs
 
 RCT_EXPORT_MODULE(RNGeolocationDqs);
 

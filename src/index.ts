@@ -1,7 +1,7 @@
-// import RnGeolocationDqs from './NativeRnGeolocationDqs';
+// import RNGeolocationDqs from './NativeRNGeolocationDqs';
 
 // export function multiply(a: number, b: number): number {
-//   return RnGeolocationDqs.multiply(a, b);
+//   return RNGeolocationDqs.multiply(a, b);
 // }
 
 // index.ts

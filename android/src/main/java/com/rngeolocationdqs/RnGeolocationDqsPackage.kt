@@ -1,4 +1,4 @@
-package com.rngeolocationdqs
+package com.RNGeolocationDqs
 
 import com.facebook.react.BaseReactPackage
 import com.facebook.react.bridge.NativeModule
@@ -6,19 +6,19 @@ import com.facebook.react.bridge.ReactApplicationContext
 import com.facebook.react.module.model.ReactModuleInfo
 import com.facebook.react.module.model.ReactModuleInfoProvider
 
-class RnGeolocationDqsPackage : BaseReactPackage() {
+class RNGeolocationDqsPackage : BaseReactPackage() {
   override fun getModule(name: String, reactContext: ReactApplicationContext): NativeModule? {
-    return if (name == RnGeolocationDqsModule.NAME) {
-      RnGeolocationDqsModule(reactContext)
+    return if (name == RNGeolocationDqsModule.NAME) {
+      RNGeolocationDqsModule(reactContext)
     } else null
   }
 
   override fun getReactModuleInfoProvider(): ReactModuleInfoProvider {
     return ReactModuleInfoProvider {
       val moduleInfos: MutableMap<String, ReactModuleInfo> = HashMap()
-      moduleInfos[RnGeolocationDqsModule.NAME] = ReactModuleInfo(
-        RnGeolocationDqsModule.NAME,
-        RnGeolocationDqsModule::class.java.name,
+      moduleInfos[RNGeolocationDqsModule.NAME] = ReactModuleInfo(
+        RNGeolocationDqsModule.NAME,
+        RNGeolocationDqsModule::class.java.name,
         false, // canOverrideExistingModule
         false, // needsEagerInit
         false, // isCxxModule
