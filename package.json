@@ -6,7 +6,7 @@
   "types": "./lib/typescript/src/index.d.ts",
   "exports": {
     ".": {
-      "source": "./src/index.tsx",
+      "source": "./src/index.ts",
       "types": "./lib/typescript/src/index.d.ts",
       "default": "./lib/module/index.js"
     },
@@ -32,6 +32,7 @@
     "!**/.*"
   ],
   "scripts": {
+    "build": "tsc --declaration --emitDeclarationOnly false --outDir lib",
     "example": "yarn workspace rn-geolocation-dqs-example",
     "test": "jest",
     "typecheck": "tsc",
@@ -91,7 +92,7 @@
   "workspaces": [
     "example"
   ],
-  "packageManager": "yarn@3.6.1",
+  "packageManager": "yarn@3.6.4",
   "jest": {
     "preset": "react-native",
     "modulePathIgnorePatterns": [

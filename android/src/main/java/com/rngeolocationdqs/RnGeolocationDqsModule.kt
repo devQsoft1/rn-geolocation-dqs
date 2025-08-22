@@ -6,10 +6,14 @@ import android.location.Location
 import android.location.LocationManager
 import com.facebook.react.bridge.*
 
-class RNGeolocationDqsModule(private val reactCtx: ReactApplicationContext) :
+class RnGeolocationDqsModule(private val reactCtx: ReactApplicationContext) :
   ReactContextBaseJavaModule(reactCtx) {
 
-  override fun getName() = "RNGeolocationDqs"
+  companion object {
+    const val NAME = "RNGeolocationDqs"
+  }
+
+  override fun getName() = NAME
 
   @SuppressLint("MissingPermission")
   @ReactMethod
