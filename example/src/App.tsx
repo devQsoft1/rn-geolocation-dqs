@@ -1,12 +1,14 @@
 import { Text, View, StyleSheet } from 'react-native';
-import { multiply } from 'rn-geolocation-dqs';
+import { multiply, addNumbers } from 'rn-geolocation-dqs';
 
 const result = multiply(3, 7);
+const addResult = addNumbers(5, 3);
 
 export default function App() {
   return (
     <View style={styles.container}>
-      <Text>Result: {result}</Text>
+      <Text>multiplication: {result}</Text>
+      <Text>addition: {addResult}</Text>
     </View>
   );
 }
