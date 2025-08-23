@@ -1,12 +1,12 @@
 {
   "name": "rn-geolocation-dqs",
   "version": "0.1.0",
-  "description": "React Native offline geolocation module to get last known GPS location on Android and iOS.",
+  "description": "React Native geolocation package with offline support",
   "main": "./lib/module/index.js",
   "types": "./lib/typescript/src/index.d.ts",
   "exports": {
     ".": {
-      "source": "./src/index.ts",
+      "source": "./src/index.tsx",
       "types": "./lib/typescript/src/index.d.ts",
       "default": "./lib/module/index.js"
     },
@@ -32,7 +32,6 @@
     "!**/.*"
   ],
   "scripts": {
-    "build": "tsc --project tsconfig.build.json",
     "example": "yarn workspace rn-geolocation-dqs-example",
     "test": "jest",
     "typecheck": "tsc",
@@ -48,14 +47,14 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/devQsoft1/rn-geolocation-dqs.git.git"
+    "url": "git+https://github.com/devQsoft1/rn-geolocation-dqs.git"
   },
-  "author": "devQsoft1 <dev.quality.soft@gmail.com> (https://github.com/devQsoft1)",
+  "author": "devqsoft <dev.quality.soft@gmail.com> (https://github.com/devQsoft1)",
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/devQsoft1/rn-geolocation-dqs.git/issues"
+    "url": "https://github.com/devQsoft1/rn-geolocation-dqs/issues"
   },
-  "homepage": "https://github.com/devQsoft1/rn-geolocation-dqs.git#readme",
+  "homepage": "https://github.com/devQsoft1/rn-geolocation-dqs#readme",
   "publishConfig": {
     "registry": "https://registry.npmjs.org/"
   },
@@ -86,22 +85,13 @@
     "typescript": "^5.8.3"
   },
   "peerDependencies": {
-    "react": ">=18 <20",
-    "react-native": ">=0.71 <0.83"
-  },
-  "dependencies": {
-    "@babel/runtime": "^7.28.3",
-    "react": ">=18 <20",
-    "react-native": ">=0.71 <0.83"
-  },
-  "react-native": {
-    "ios": "ios",
-    "android": "android"
+    "react": "*",
+    "react-native": "*"
   },
   "workspaces": [
     "example"
   ],
-  "packageManager": "yarn@3.6.4",
+  "packageManager": "yarn@3.6.1",
   "jest": {
     "preset": "react-native",
     "modulePathIgnorePatterns": [
@@ -159,10 +149,9 @@
     ]
   },
   "codegenConfig": {
-    "name": "RNGeolocationDqsSpec",
+    "name": "RnGeolocationDqsSpec",
     "type": "modules",
     "jsSrcsDir": "src",
-    "ios": {},
     "android": {
       "javaPackageName": "com.rngeolocationdqs"
     }

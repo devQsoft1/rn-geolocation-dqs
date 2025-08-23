@@ -1,11 +1,5 @@
-// #import <RNGeolocationDqsSpec/RNGeolocationDqsSpec.h>
+#import <RnGeolocationDqsSpec/RnGeolocationDqsSpec.h>
 
-// @interface RNGeolocationDqs : NSObject <NativeRNGeolocationDqsSpec>
+@interface RnGeolocationDqs : NSObject <NativeRnGeolocationDqsSpec>
 
-// @end
-
-#import <React/RCTBridgeModule.h>
-#import <CoreLocation/CoreLocation.h>
-
-@interface RNGeolocationDqs : NSObject <RCTBridgeModule, CLLocationManagerDelegate>
 @end

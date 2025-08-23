@@ -1,28 +1,31 @@
-package com.RNGeolocationDqs
+package com.rngeolocationdqs
 
 import com.facebook.react.BaseReactPackage
 import com.facebook.react.bridge.NativeModule
 import com.facebook.react.bridge.ReactApplicationContext
 import com.facebook.react.module.model.ReactModuleInfo
 import com.facebook.react.module.model.ReactModuleInfoProvider
+import java.util.HashMap
 
-class RNGeolocationDqsPackage : BaseReactPackage() {
+class RnGeolocationDqsPackage : BaseReactPackage() {
   override fun getModule(name: String, reactContext: ReactApplicationContext): NativeModule? {
-    return if (name == RNGeolocationDqsModule.NAME) {
-      RNGeolocationDqsModule(reactContext)
-    } else null
+    return if (name == RnGeolocationDqsModule.NAME) {
+      RnGeolocationDqsModule(reactContext)
+    } else {
+      null
+    }
   }
 
   override fun getReactModuleInfoProvider(): ReactModuleInfoProvider {
     return ReactModuleInfoProvider {
       val moduleInfos: MutableMap<String, ReactModuleInfo> = HashMap()
-      moduleInfos[RNGeolocationDqsModule.NAME] = ReactModuleInfo(
-        RNGeolocationDqsModule.NAME,
-        RNGeolocationDqsModule::class.java.name,
-        false, // canOverrideExistingModule
-        false, // needsEagerInit
-        false, // isCxxModule
-        true   // isTurboModule
+      moduleInfos[RnGeolocationDqsModule.NAME] = ReactModuleInfo(
+        RnGeolocationDqsModule.NAME,
+        RnGeolocationDqsModule.NAME,
+        false,  // canOverrideExistingModule
+        false,  // needsEagerInit
+        false,  // isCxxModule
+        true // isTurboModule
       )
       moduleInfos
     }

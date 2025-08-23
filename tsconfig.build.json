@@ -1,10 +1,4 @@
 {
-  "extends": "./tsconfig.json",
-  "compilerOptions": {
-    "declaration": true,
-    "outDir": "lib",
-    "noEmit": false
-  },
-  "include": ["src"], 
-  "exclude": ["example", "**/*.test.ts", "**/*.test.tsx"]
+  "extends": "./tsconfig",
+  "exclude": ["example", "lib"]
 }
