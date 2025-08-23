@@ -32,7 +32,7 @@
     "!**/.*"
   ],
   "scripts": {
-    "build": "tsc --declaration --emitDeclarationOnly false --outDir lib",
+    "build": "tsc --project tsconfig.build.json",
     "example": "yarn workspace rn-geolocation-dqs-example",
     "test": "jest",
     "typecheck": "tsc",
@@ -86,8 +86,17 @@
     "typescript": "^5.8.3"
   },
   "peerDependencies": {
-    "react": "*",
-    "react-native": "*"
+    "react": ">=18 <20",
+    "react-native": ">=0.71 <0.83"
+  },
+  "dependencies": {
+    "@babel/runtime": "^7.28.3",
+    "react": ">=18 <20",
+    "react-native": ">=0.71 <0.83"
+  },
+  "react-native": {
+    "ios": "ios",
+    "android": "android"
   },
   "workspaces": [
     "example"
@@ -153,8 +162,9 @@
     "name": "RNGeolocationDqsSpec",
     "type": "modules",
     "jsSrcsDir": "src",
+    "ios": {},
     "android": {
-      "javaPackageName": "com.RNGeolocationDqs"
+      "javaPackageName": "com.rngeolocationdqs"
     }
   },
   "create-react-native-library": {
